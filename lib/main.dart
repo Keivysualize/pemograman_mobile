@@ -3,7 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movieku_app/src/core/theme.dart';
 import 'package:movieku_app/src/presentation/screens/movie_list_screen.dart';
 
-void main() {
+// 1. Ubah main menjadi async
+void main() async { 
+  // 2. Tambahkan baris ini. Ini adalah SOLUSINYA.
+  // Baris ini memastikan semua plugin (termasuk sqflite) sudah siap
+  // sebelum runApp() dipanggil.
+  WidgetsFlutterBinding.ensureInitialized(); 
+  
+  // 3. Kode Anda yang sebelumnya
   // ProviderScope adalah widget dari Riverpod yang menyimpan state aplikasi
   runApp(const ProviderScope(child: MyApp()));
 }
